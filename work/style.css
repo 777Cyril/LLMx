@@ -1,10 +1,15 @@
 /* WORK PAGE STYLES */
-/* Force light mode - override darkmode variables */
-html.darkmode .work-page,
+/* Same background as the home page, day and night, with neutral text */
 .work-page {
     --color-content-primary: #000000;
-    --color-surface-primary: #FFFFFF;
     --color-accent: #AA0000;
+    --color-divider: rgba(0, 0, 0, 0.1);
+}
+
+html.darkmode .work-page {
+    --color-content-primary: #F0E5D5;
+    --color-accent: #ff0000;
+    --color-divider: rgba(240, 229, 213, 0.2);
 }
 
 /* Page Container */
@@ -110,7 +115,7 @@ html.darkmode .work-page,
 .work-footer {
     margin-top: 6rem;
     padding-top: 2rem;
-    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    border-top: 1px solid var(--color-divider);
 }
 
 .work-footer a {
