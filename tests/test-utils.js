@@ -3,8 +3,11 @@
 
 // Unified test runner shared across all test files.
 // Works for both sync and async test functions — sync throws are caught via Promise.resolve().then(fn).
+// Tests run one after another, because some of them change process.env and global.fetch.
+let queue = Promise.resolve();
+
 function test(name, fn) {
-  Promise.resolve()
+  queue = queue
     .then(fn)
     .then(() => {
       process.stdout.write(`PASS ${name}\n`);

@@ -94,9 +94,7 @@ async function callClaude({ model, apiKey, systemPrompt, contextBlock, messages 
     } catch (_error) {
       bodyText = '';
     }
-    const msg = `Anthropic ${response.status}: ${bodyText.slice(0, ERROR_TRUNCATE_LENGTH)}`;
-    console.error('[sidebar-chat] Anthropic API error →', msg);
-    throw new Error(msg);
+    throw new Error(`Anthropic ${response.status}: ${bodyText.slice(0, ERROR_TRUNCATE_LENGTH)}`);
   }
 
   const data = await response.json();
@@ -106,6 +104,14 @@ async function callClaude({ model, apiKey, systemPrompt, contextBlock, messages 
   }
 
   return text;
+}
+
+// Say why a request failed everywhere except production, where only the log does.
+function unavailable(res, reason) {
+  console.error('[sidebar-chat]', reason);
+  const payload = { error: 'temporarily_unavailable' };
+  if (process.env.VERCEL_ENV !== 'production') payload.detail = reason;
+  return json(res, 503, payload);
 }
 
 function buildSystemPrompt() {
@@ -206,8 +212,14 @@ async function handler(req, res) {
           setTimeout(() => reject(new Error('semantic timeout')), SEMANTIC_TIMEOUT_MS)
         )
       ]);
-      topSemanticScore = semanticMatches[0]?.score || 0;
-      finalRanked = hybridMerge(ranked, semanticMatches);
+      // Pinecone may still hold text from an earlier version of the site.
+      // Use it for scores only, and take the text from the current corpus.
+      const currentMatches = semanticMatches.flatMap((match) => {
+        const chunk = corpus.chunks.find((item) => item.id === match.id);
+        return chunk ? [{ ...chunk, score: match.score }] : [];
+      });
+      topSemanticScore = currentMatches[0]?.score || 0;
+      finalRanked = hybridMerge(ranked, currentMatches);
     } catch (_err) {
       // Fall back to lexical-only — no user-facing impact
       finalRanked = ranked;
@@ -236,8 +248,7 @@ async function handler(req, res) {
 
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) {
-    console.error('[sidebar-chat] ANTHROPIC_API_KEY not set');
-    return json(res, 503, { error: 'temporarily_unavailable' });
+    return unavailable(res, `ANTHROPIC_API_KEY is not set for ${process.env.VERCEL_ENV || 'this environment'}`);
   }
 
   const model        = process.env.ANTHROPIC_MODEL || DEFAULT_MODEL;
@@ -253,11 +264,10 @@ async function handler(req, res) {
       messages
     });
   } catch (claudeError) {
-    console.error('[sidebar-chat] callClaude failed:', claudeError.message);
-    return json(res, 503, { error: 'temporarily_unavailable', detail: claudeError.message });
+    return unavailable(res, claudeError.message);
   }
 
-  const BOOKING_INTENT = /book a call|book directly|sanity.check fit|get started|calendly|booking link|drop your email|leave your email|send you.*summary|send.*sprint/i;
+  const BOOKING_INTENT = /book a call|get started|calendly|booking link|email us/i;
   const isBookingIntent = BOOKING_INTENT.test(reply);
 
   let sources = [];
@@ -280,11 +290,11 @@ async function handler(req, res) {
     sources = core.buildSourceList(relevantPages, MAX_SOURCES);
   } else {
     // Booking intent — suppress page links, focus UI entirely on conversion CTAs.
-    sources.push({ id: 'calendly', label: 'Book a call →', url: 'https://calendly.com/llmxai' });
+    sources.push({ id: 'calendly', label: 'Book a call', url: 'https://calendly.com/llmxai' });
     sources.push({ id: 'email', label: 'Email us', url: 'mailto:team@llmxai.co' });
   }
 
-  return json(res, 200, { reply, sources, showEmailCapture: isBookingIntent });
+  return json(res, 200, { reply, sources });
 }
 
 handler._internal = {

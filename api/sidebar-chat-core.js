@@ -77,22 +77,6 @@ function stripHtmlToText(html) {
   return normalizeWhitespace(decodeHtmlEntities(stripped));
 }
 
-function stripMarkdownToText(markdown) {
-  const text = String(markdown || '')
-    .replace(/```[\s\S]*?```/g, ' ')
-    .replace(/`[^`]*`/g, ' ')
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1')
-    .replace(/^#{1,6}\s+/gm, '')
-    .replace(/^>\s?/gm, '')
-    .replace(/^[-*+]\s+/gm, '')
-    .replace(/^\d+\.\s+/gm, '')
-    .replace(/\*\*([^*]+)\*\*/g, '$1')
-    .replace(/\*([^*]+)\*/g, '$1')
-    .replace(/_{1,3}([^_]+)_{1,3}/g, '$1')
-    .replace(/---+/g, ' ');
-  return normalizeWhitespace(text);
-}
-
 function extractMainHtmlText(html) {
   const mainMatch = String(html || '').match(/<main\b[^>]*>[\s\S]*?<\/main>/i);
   const source = mainMatch ? mainMatch[0] : html;
@@ -195,18 +179,15 @@ function buildDocuments() {
   const homepageText = extractMainHtmlText(safeReadFile('home.html'));
   const onyxText = extractMainHtmlText(safeReadFile('onyx.html'));
   const arcadeText = extractMainHtmlText(safeReadFile('arcade.html'));
-  const promptsText = extractMainHtmlText(safeReadFile('prompts.html'));
+  const skillsText = extractMainHtmlText(safeReadFile('skills.html'));
   const knowledgeText = extractMainHtmlText(safeReadFile('knowledge.html'));
   const workText = extractMainHtmlText(safeReadFile('work.html'));
-
-  const blogRaw = JSON.parse(safeReadFile('posts.json'));
-  const publishedPosts = blogRaw.filter((post) => post && post.status === 'published');
 
   const docs = [
     {
       key: 'homepage',
-      label: 'Homepage',
-      url: '/#about',
+      label: 'About',
+      url: '/about/',
       title: 'LLMx Homepage',
       text: homepageText
     },
@@ -225,11 +206,11 @@ function buildDocuments() {
       text: arcadeText
     },
     {
-      key: 'prompts',
-      label: 'Prompts',
-      url: '/prompts/',
-      title: 'LLMx Prompts',
-      text: promptsText
+      key: 'skills',
+      label: 'Skills',
+      url: '/skills/',
+      title: 'LLMx Skills',
+      text: skillsText
     },
     {
       key: 'knowledge',
@@ -246,22 +227,6 @@ function buildDocuments() {
       text: workText
     }
   ];
-
-  for (const post of publishedPosts) {
-    const postText = normalizeWhitespace([
-      post.title || '',
-      post.excerpt || '',
-      stripMarkdownToText(post.body || '')
-    ].join('\n\n'));
-
-    docs.push({
-      key: `blog-${post.id || 'post'}`,
-      label: 'Blog',
-      url: post.id ? `/blog/post.html?id=${post.id}` : '/blog/',
-      title: post.title || 'Blog Post',
-      text: postText
-    });
-  }
 
   return docs;
 }
@@ -429,7 +394,7 @@ function buildSourceList(topChunks, maxSources = 3) {
 }
 
 function fallbackReply() {
-  return 'I do not have enough reliable context on that yet. Ask about LLMx services, the Onyx case study, or published blog topics and I can answer directly.';
+  return 'I can only answer questions about LLMx. Ask what LLMx does, who it is for, or how Onyx works.';
 }
 
 function resetCacheForTests() {

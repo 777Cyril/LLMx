@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Skills by LLMx</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:title" content="Skills by LLMx" />
+  <meta property="og:url" content="https://llmxai.co/skills/" />
+  <meta property="og:image" content="https://llmxai.co/LLMx2.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:description" content="Reusable skills for AI agents" />
+
+  <!-- Global favicon (shared) -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <!-- Shared stylesheet -->
+  <link rel="stylesheet" href="/style.css" />
+  <!-- Page-specific stylesheet -->
+  <link rel="stylesheet" href="/skills/style.css" />
+
+  <!-- Critical inline styles to prevent FOUC -->
+  <style>
+    .modal-overlay { opacity: 0; visibility: hidden; position: fixed; }
+    .skills-header .logo-link { display: block; width: 120px; }
+    .skills-header .logo-link svg { width: 100%; height: auto; }
+  </style>
+  <script defer src="/analytics.js"></script>
+</head>
+
+<body>
+  <div class="skills-page">
+    <!-- Header -->
+    <header class="skills-header">
+      <a href="/grid/" class="logo-link">
+        <svg width="680" height="120" viewBox="0 0 680 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <g>
+            <path d="M585.351 120H522.789L552.458 74.1935L522.144 33.2258H586.157L600.83 56.4516L613.407 33.2258H676.614L648.558 73.5484L680 120H615.342L600.669 93.871L585.351 120Z" fill="black"/>
+            <path d="M303.903 120V0H384.685L412.902 53.3871L442.248 0H519.16V120H458.211V60.6452L425.963 120H396.778L364.691 60.6452V120H303.903Z" fill="black"/>
+            <path d="M151.951 0H213.223V77.2581H296.424V120H151.951V0Z" fill="black"/>
+            <path d="M0 0H61.2718V77.2581H144.473V120H0V0Z" fill="black"/>
+          </g>
+        </svg>
+      </a>
+      <h1>Skills</h1>
+    </header>
+
+    <!-- Intro -->
+    <section class="skills-intro">
+      <h3>Reusable instructions that teach an AI agent how to do one job well.</h3>
+    </section>
+
+    <!-- Filters -->
+    <section class="filters">
+      <small class="filter-label">Category</small>
+      <div class="filter-chips">
+        <button class="chip active" data-category="all">All</button>
+        <button class="chip" data-category="writing">Writing</button>
+        <button class="chip" data-category="coding">Coding</button>
+        <button class="chip" data-category="thinking">Thinking</button>
+        <button class="chip" data-category="research">Research</button>
+        <button class="chip" data-category="product">Product</button>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- Skills Section Label -->
+    <section class="skills-label">
+      <small>Skills</small>
+    </section>
+
+    <!-- Skills List -->
+    <section class="skills-list" id="skills-list">
+      <!-- Skills will be injected by JavaScript -->
+    </section>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal-overlay">
+      <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
+        <small class="modal-category" id="modal-category"></small>
+        <h2 class="modal-title" id="modal-title"></h2>
+        <div class="modal-content" id="modal-content"></div>
+        <div class="modal-actions">
+          <a class="copy-btn" id="modal-download" download="SKILL.md">Download</a>
+          <button class="copy-btn" id="modal-copy">Copy</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="/scripts.js"></script>
+  <script src="/skills/skills.js"></script>
+</body>
+</html>

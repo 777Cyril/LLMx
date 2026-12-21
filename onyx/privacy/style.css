@@ -54,17 +54,17 @@
   
   @font-face {
       font-family: "GT Alpina";
-      src: url("assets/GT-Alpina-Condensed-Light-Trial.otf") format("opentype");
+      src: url("/assets/GT-Alpina-Condensed-Light-Trial.otf") format("opentype");
   }
   
   @font-face {
       font-family: "GT Alpina Italic";
-      src: url("assets/GT-Alpina-Condensed-Light-Italic-Trial.otf") format("opentype");
+      src: url("/assets/GT-Alpina-Condensed-Light-Italic-Trial.otf") format("opentype");
   }
   
   @font-face {
       font-family: "GT Alpina Typewriter";
-      src: url("assets/GT-Alpina-Typewriter-Regular-Trial.otf") format("opentype");
+      src: url("/assets/GT-Alpina-Typewriter-Regular-Trial.otf") format("opentype");
   }
   
   /* ANIMATIONS */
