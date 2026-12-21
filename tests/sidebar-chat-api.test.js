@@ -9,7 +9,7 @@ async function invoke({ method = 'POST', body, env = {}, fetchImpl } = {}) {
   const previousModel = process.env.ANTHROPIC_MODEL;
   const previousFetch = global.fetch;
 
-  if (Object.prototype.hasOwnProperty.call(env, 'ANTHROPIC_API_KEY')) {
+  if (env.ANTHROPIC_API_KEY !== undefined) {
     process.env.ANTHROPIC_API_KEY = env.ANTHROPIC_API_KEY;
   } else {
     delete process.env.ANTHROPIC_API_KEY;
