@@ -49,13 +49,6 @@
     margin-bottom: 2.5rem;
 }
 
-.skills-intro small {
-    display: block;
-    margin-top: 0.75rem;
-    line-height: 1.5;
-    text-transform: none;
-}
-
 /* Filters */
 .filters {
     margin-bottom: 1.5rem;

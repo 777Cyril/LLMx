@@ -108,3 +108,16 @@ test('returns reply and sources when Anthropic call succeeds', async () => {
   assert.ok(Array.isArray(res.payload.sources));
   assert.ok(res.payload.sources.length > 0);
 });
+
+test('error detail is hidden in production', async () => {
+  const previousEnv = process.env.VERCEL_ENV;
+  process.env.VERCEL_ENV = 'production';
+  try {
+    const res = await invoke({ body: { messages: [{ role: 'user', content: 'what is onyx?' }] } });
+    assert.equal(res.statusCode, 503);
+    assert.equal(res.payload.detail, undefined);
+  } finally {
+    if (previousEnv === undefined) delete process.env.VERCEL_ENV;
+    else process.env.VERCEL_ENV = previousEnv;
+  }
+});

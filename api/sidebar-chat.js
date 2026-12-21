@@ -94,9 +94,7 @@ async function callClaude({ model, apiKey, systemPrompt, contextBlock, messages 
     } catch (_error) {
       bodyText = '';
     }
-    const msg = `Anthropic ${response.status}: ${bodyText.slice(0, ERROR_TRUNCATE_LENGTH)}`;
-    console.error('[sidebar-chat] Anthropic API error →', msg);
-    throw new Error(msg);
+    throw new Error(`Anthropic ${response.status}: ${bodyText.slice(0, ERROR_TRUNCATE_LENGTH)}`);
   }
 
   const data = await response.json();
@@ -106,6 +104,14 @@ async function callClaude({ model, apiKey, systemPrompt, contextBlock, messages 
   }
 
   return text;
+}
+
+// Say why a request failed everywhere except production, where only the log does.
+function unavailable(res, reason) {
+  console.error('[sidebar-chat]', reason);
+  const payload = { error: 'temporarily_unavailable' };
+  if (process.env.VERCEL_ENV !== 'production') payload.detail = reason;
+  return json(res, 503, payload);
 }
 
 function buildSystemPrompt() {
@@ -242,8 +248,7 @@ async function handler(req, res) {
 
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) {
-    console.error('[sidebar-chat] ANTHROPIC_API_KEY not set');
-    return json(res, 503, { error: 'temporarily_unavailable' });
+    return unavailable(res, `ANTHROPIC_API_KEY is not set for ${process.env.VERCEL_ENV || 'this environment'}`);
   }
 
   const model        = process.env.ANTHROPIC_MODEL || DEFAULT_MODEL;
@@ -259,8 +264,7 @@ async function handler(req, res) {
       messages
     });
   } catch (claudeError) {
-    console.error('[sidebar-chat] callClaude failed:', claudeError.message);
-    return json(res, 503, { error: 'temporarily_unavailable' });
+    return unavailable(res, claudeError.message);
   }
 
   const BOOKING_INTENT = /book a call|get started|calendly|booking link|email us/i;

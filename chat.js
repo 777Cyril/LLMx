@@ -65,8 +65,8 @@
                 headers: { 'content-type': 'application/json' },
                 body: JSON.stringify({ messages: recentMessages() })
             });
-            if (!response.ok) throw new Error(`Chat returned ${response.status}`);
-            const data = await response.json();
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) throw new Error(`${response.status} ${data.detail || data.error || ''}`);
             messages.push({ role: 'assistant', content: data.reply });
             reply.firstElementChild.textContent = data.reply;
             addLinks(reply, data.sources);
@@ -74,6 +74,10 @@
             console.error(error);
             messages.pop();
             reply.firstElementChild.textContent = 'Something went wrong. Try again in a moment, or email us.';
+            // On Vercel previews, show the reason too
+            if (location.hostname.endsWith('.vercel.app')) {
+                reply.firstElementChild.textContent += ` (Preview only: ${error.message})`;
+            }
             addLinks(reply, [{ label: 'Email', url: 'mailto:team@llmxai.co' }]);
         } finally {
             pending = false;
