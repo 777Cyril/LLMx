@@ -14,6 +14,8 @@
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="home.css">
+  <script defer src="/analytics.js"></script>
 </head>
 <body class="left"> 
     <main>
@@ -39,10 +41,8 @@
 
         <section class="col-b">
             <div class="content">
-                <section class="about">
-                    <h3>About</h3>
-                    <p>LLMs are the new OS, and English is the interface. We train the next generation of AI operators.
-                    </p>
+                <section>
+                    <h3><a href="/about/">About</a></h3>
                 </section>
                 <section>
                     <h3>Products</h3>
@@ -54,12 +54,12 @@
                     <small><!-- Calendly link widget begin -->
                         <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
                         <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-                        <a href="" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/llmx'});return false;">Book a Call</a>
+                        <a href="" onclick="Calendly.initPopupWidget({url: 'https://calendly.com/llmxai'});return false;">Book a Call</a>
                     </small>
                 </section>
                 <section>
                     <h3>Resources</h3>
-                    <p><a href="/prompts/">Prompts</a>, <a href="/knowledge/">Knowledge</a></p>
+                    <p><a href="/skills/">Skills</a>, <a href="/knowledge/">Knowledge</a></p>
                 </section>
                 <section>
                     <h3><a href="/arcade/">Arcade</a></h3>
@@ -70,7 +70,7 @@
                 </section>
                 <section>
                     <h3>Contact</h3>
-                    <p><a href="mailto:team@llmxai.co">Email</a></p>
+                    <p><a href="mailto:team@llmxai.co">Email</a>, <button type="button" class="text-link" id="chat-open">Ask LLMx</button></p>
                 </section> 
                     
             </div>
@@ -84,9 +84,39 @@
             </a>
         </section>
     </main>
-    
+
+    <!-- AI Pulse: scrolls towards whichever side the content is on. Hidden until headlines load. -->
+    <aside class="pulse" id="pulse" aria-label="AI news headlines" hidden>
+        <span class="pulse-label">AI Pulse</span>
+        <div class="pulse-window">
+            <div class="pulse-track" id="pulse-track">
+                <div class="pulse-group"></div>
+                <div class="pulse-group" aria-hidden="true"></div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Ask LLMx -->
+    <dialog class="chat" id="chat" aria-labelledby="chat-title">
+        <header class="chat-header">
+            <h2 id="chat-title">Ask LLMx</h2>
+            <button type="button" class="text-link chat-label" id="chat-close">Close</button>
+        </header>
+        <div class="chat-log" id="chat-log" aria-live="polite"></div>
+        <div class="chat-seeds" id="chat-seeds">
+            <button type="button" class="text-link">What does LLMx do?</button>
+            <button type="button" class="text-link">Who is LLMx for?</button>
+            <button type="button" class="text-link">What is Onyx?</button>
+        </div>
+        <form class="chat-form" id="chat-form">
+            <input id="chat-input" type="text" maxlength="500" autocomplete="off" placeholder="Ask a question" aria-label="Ask a question">
+            <button type="submit" class="text-link chat-label">Send</button>
+        </form>
+    </dialog>
 
     <script src="scripts.js"></script>
+    <script src="pulse.js"></script>
+    <script src="chat.js"></script>
 </body>
 </html>
 

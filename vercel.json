@@ -1,0 +1,11 @@
+{
+  "functions": {
+    "api/sidebar-chat.js": {
+      "includeFiles": "api/corpus/**"
+    }
+  },
+  "redirects": [
+    { "source": "/prompts", "destination": "/skills/", "permanent": false },
+    { "source": "/prompts/:path*", "destination": "/skills/", "permanent": false }
+  ]
+}

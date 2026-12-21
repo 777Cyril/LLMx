@@ -19,6 +19,9 @@ document.addEventListener("mousemove", (event) => {
     const isLeft = event.clientX < window.innerWidth / 2;
     const targetSide = isLeft ? 'left' : 'right';
 
+    // Hold still while the chat is open
+    if (document.querySelector('dialog[open]')) return;
+
     if (currentSide !== targetSide) {
         document.body.classList.remove(currentSide);
         document.body.classList.add(targetSide);
@@ -30,6 +33,9 @@ window.addEventListener("deviceorientation", (event) => {
     const gamma = event.gamma;
     const isLeft = event.gamma < 0;
     const targetSide = isLeft ? 'left' : 'right';
+
+    // Hold still while the chat is open
+    if (document.querySelector('dialog[open]')) return;
 
     if (currentSide !== targetSide) {
         document.body.classList.remove(currentSide);

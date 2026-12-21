@@ -1,0 +1,52 @@
+[
+  {
+    "id": "faq-what-is-llmx",
+    "q": "What is LLMx? What does LLMx do?",
+    "a": "LLMx does AI strategy and digital design, and trains the next generation of AI operators. The idea behind it: LLMs are the new OS, and English is the interface. LLMx also makes Onyx, a prompt engine that runs in the browser."
+  },
+  {
+    "id": "faq-who-is-it-for",
+    "q": "Who is LLMx for?",
+    "a": "PMs, consultants, agency owners, creators, startup employees, founders validating ideas, and marketers or growth leads who want to build with AI. You don't need to know how to code, but it helps to be comfortable with tools like ChatGPT or Claude."
+  },
+  {
+    "id": "faq-services",
+    "q": "What services does LLMx offer?",
+    "a": "AI strategy and digital design. The best way to find out whether LLMx can help with a specific project is to book a call or email team@llmxai.co."
+  },
+  {
+    "id": "faq-pricing",
+    "q": "How much does LLMx cost? What is the pricing?",
+    "a": "Pricing isn't listed publicly. Book a call or email team@llmxai.co to talk through your project."
+  },
+  {
+    "id": "faq-how-to-book",
+    "q": "How do I book a call, get started or contact LLMx?",
+    "a": "Book a call using the link below, or email team@llmxai.co."
+  },
+  {
+    "id": "faq-onyx",
+    "q": "What is Onyx?",
+    "a": "Onyx is LLMx's prompt engine: a lightweight browser extension for saving and inserting reusable prompts. Type x/ on ChatGPT, Claude, Gemini and other sites to trigger it. It is on the Chrome Web Store, and there is a case study on the Work page."
+  },
+  {
+    "id": "faq-work",
+    "q": "Who has LLMx worked with? What work has LLMx done?",
+    "a": "The Work page lists Onyx, a browser extension with a full case study, Moments Collective, for client engagements and AI conversion tooling, and Studio 11, for strategy, systems and web design."
+  },
+  {
+    "id": "faq-skills",
+    "q": "What are skills? What is on the Skills page?",
+    "a": "Skills are reusable instructions that teach an AI agent how to do one job well, such as reviewing code or writing meeting minutes. Each one on the Skills page can be copied or downloaded as a SKILL.md file."
+  },
+  {
+    "id": "faq-knowledge",
+    "q": "What is the Knowledge page?",
+    "a": "A curated collection of AI, LLM and ML resources: papers, essays and media."
+  },
+  {
+    "id": "faq-arcade",
+    "q": "What is the LLMx Arcade?",
+    "a": "Playable browser games: Tetris, Snake, Pong, Asteroids, Space Invaders and Pac-Man."
+  }
+]

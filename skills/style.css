@@ -1,7 +1,7 @@
-/* PROMPTS PAGE STYLES */
+/* SKILLS PAGE STYLES */
 
 /* Page Container */
-.prompts-page {
+.skills-page {
     max-width: 800px;
     margin: 0 auto;
     padding: 2rem 1.5rem;
@@ -9,30 +9,30 @@
 }
 
 /* Header */
-.prompts-header {
+.skills-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-bottom: 3rem;
 }
 
-.prompts-header .logo-link {
+.skills-header .logo-link {
     display: block;
     width: 120px;
     transition: opacity 0.2s ease;
 }
 
-.prompts-header .logo-link:hover {
+.skills-header .logo-link:hover {
     opacity: 0.6;
     animation: none;
 }
 
-.prompts-header .logo-link svg {
+.skills-header .logo-link svg {
     width: 100%;
     height: auto;
 }
 
-.prompts-header h1 {
+.skills-header h1 {
     font-family: "GT Alpina", Times, serif;
     font-size: 1.5rem;
     font-weight: 300;
@@ -42,6 +42,18 @@
     text-indent: 0;
     text-overflow: clip;
     padding: 0;
+}
+
+/* Intro */
+.skills-intro {
+    margin-bottom: 2.5rem;
+}
+
+.skills-intro small {
+    display: block;
+    margin-top: 0.75rem;
+    line-height: 1.5;
+    text-transform: none;
 }
 
 /* Filters */
@@ -92,46 +104,46 @@
     margin: 1.5rem 0;
 }
 
-/* Prompts Label */
-.prompts-label {
+/* Skills Label */
+.skills-label {
     margin-bottom: 1rem;
 }
 
-.prompts-label small {
+.skills-label small {
     opacity: 0.5;
 }
 
-/* Prompts List */
-.prompts-list {
+/* Skills List */
+.skills-list {
     display: flex;
     flex-direction: column;
 }
 
-/* Prompt Item */
-.prompt-item {
+/* Skill Item */
+.skill-item {
     padding: 1.5rem 0;
     border-bottom: 1px solid rgba(170, 0, 0, 0.15);
     cursor: pointer;
     transition: background 0.15s ease;
 }
 
-html.darkmode .prompt-item {
+html.darkmode .skill-item {
     border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-.prompt-item:hover {
+.skill-item:hover {
     background: rgba(170, 0, 0, 0.03);
 }
 
-html.darkmode .prompt-item:hover {
+html.darkmode .skill-item:hover {
     background: rgba(255, 255, 255, 0.03);
 }
 
-.prompt-item:last-child {
+.skill-item:last-child {
     border-bottom: none;
 }
 
-.prompt-title {
+.skill-title {
     font-family: "GT Alpina", Times, serif;
     font-size: 1.5rem;
     font-weight: 300;
@@ -140,7 +152,16 @@ html.darkmode .prompt-item:hover {
     padding: 0;
 }
 
-.prompt-preview {
+.skill-title button {
+    background: none;
+    border: none;
+    padding: 0;
+    color: inherit;
+    text-align: left;
+    cursor: inherit;
+}
+
+.skill-preview {
     font-family: "GT Alpina", Times, serif;
     font-size: 1rem;
     line-height: 1.4;
@@ -153,13 +174,13 @@ html.darkmode .prompt-item:hover {
     padding: 0;
 }
 
-.prompt-footer {
+.skill-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
-.prompt-category {
+.skill-category {
     font-family: "GT Alpina Typewriter", Courier, monospace;
     font-size: 0.7rem;
     text-transform: uppercase;
@@ -284,9 +305,10 @@ html.darkmode .modal-overlay {
     white-space: pre-wrap;
 }
 
-.modal-copy {
-    display: block;
-    margin-left: auto;
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
 }
 
 /* Scrollbar for modal */
@@ -304,37 +326,37 @@ html.darkmode .modal-overlay {
 }
 
 /* Fade animation for filtering */
-.prompt-item.fade-out {
+.skill-item.fade-out {
     opacity: 0;
     transform: translateY(-10px);
     transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-.prompt-item.fade-in {
+.skill-item.fade-in {
     opacity: 1;
     transform: translateY(0);
     transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-.prompt-item.hidden {
+.skill-item.hidden {
     display: none;
 }
 
 /* Mobile Responsive */
 @media screen and (max-width: 600px) {
-    .prompts-page {
+    .skills-page {
         padding: 1.5rem 1rem;
     }
 
-    .prompts-header {
+    .skills-header {
         margin-bottom: 2rem;
     }
 
-    .prompts-header .logo-link {
+    .skills-header .logo-link {
         width: 80px;
     }
 
-    .prompts-header h1 {
+    .skills-header h1 {
         font-size: 1.25rem;
     }
 
@@ -347,11 +369,11 @@ html.darkmode .modal-overlay {
         font-size: 0.65rem;
     }
 
-    .prompt-title {
+    .skill-title {
         font-size: 1.25rem;
     }
 
-    .prompt-preview {
+    .skill-preview {
         font-size: 0.9rem;
     }
 
