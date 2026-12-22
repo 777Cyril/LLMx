@@ -19,7 +19,8 @@ api/corpus/            Text the chat answers from
 
 ## Behavior to preserve
 
-- Dark mode runs 19:00 to 07:00 on the visitor's own clock, checked at page load. `/grid/`, `/work/` and `/work/onyx/` stay light.
+- Dark mode runs 19:00 to 07:00 on the visitor's own clock, checked at page load. `/grid/` and `/work/onyx/` stay light.
+- Every page uses `viewport-fit=cover` so the background fills the bottom of the screen in Chrome on iPhone. Anything pinned to a screen edge needs `env(safe-area-inset-*)`.
 - `body.left` and `body.right` control which side the content is on. The ticker reverses direction to match.
 - `/onyx/` and `/onyx/privacy/` have their own copies of `scripts.js` and `style.css`.
 

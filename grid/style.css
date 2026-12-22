@@ -20,6 +20,7 @@
 }
 
 /* Force light mode background */
+html:has(.grid-page),
 body:has(.grid-page) {
   background: #D9D2C7;
 }

@@ -437,3 +437,17 @@
       }      
       */
   }
+
+/* SAFE AREAS */
+
+/* Pages use viewport-fit=cover, so the background runs under the phone's home
+   indicator (Chrome on iOS shows a white strip there otherwise). A transparent
+   border keeps the content clear of it, on top of each page's own padding. */
+html {
+    background: var(--color-surface-primary);
+}
+
+main>section {
+    border: 0 solid transparent;
+    border-width: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}

@@ -33,11 +33,11 @@
 .pulse {
     position: fixed;
     inset: auto 0 0 0;
-    height: 2.25rem;
+    height: calc(2.25rem + env(safe-area-inset-bottom));
     display: flex;
     align-items: center;
     gap: .75rem;
-    padding: 0 .75rem;
+    padding: 0 calc(.75rem + env(safe-area-inset-right)) env(safe-area-inset-bottom) calc(.75rem + env(safe-area-inset-left));
     background: var(--color-surface-primary);
     border-top: 1px solid var(--color-content-primary);
     animation: load-in 1s ease-in;
@@ -209,7 +209,8 @@ body.has-pulse main>section {
     .chat {
         width: 100vw;
         height: 100dvh;
-        border: none;
+        border: 0 solid transparent;
+        border-width: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
     }
 
     .pulse-label,
